@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeX Store Tempat Topup Gamepass Termurah</title>
+  <meta name="description" content="CodeX Store - Tempat topup Robux & Gamepass termurah dengan pembayaran langsung via WhatsApp.">
+  <meta name="keywords" content="topup robux, gamepass murah, roblox indonesia, codex store, robux murah">
+  <meta name="author" content="CodeX Store">
+
+  <!-- Favicon -->
+  <link rel="icon" href="logo-codexstore.png" type="image/png">
+
+  <style>
+    body {font-family: Arial, sans-serif; background:#111; color:#eee; margin:0; padding:20px;}
+    header {text-align:center; margin-bottom:20px;}
+    header img {max-width:120px; height:auto; margin-bottom:10px;}
+    h1 {text-align:center; color:#00ffcc;}
+    form {max-width:400px; margin:auto; background:#222; padding:20px; border-radius:10px;}
+    label {display:block; margin-top:10px;}
+    input, select {width:100%; padding:10px; margin-top:5px; border:none; border-radius:5px;}
+    button {margin-top:20px; width:100%; padding:12px; background:#00ffcc; border:none; border-radius:5px; font-size:16px; cursor:pointer;}
+    button:hover {background:#00ccaa;}
+    .tutorial {max-width:600px; margin:40px auto; background:#1a1a1a; padding:20px; border-radius:10px;}
+    .tutorial h2 {color:#00ffcc;}
+    .tutorial p {margin-bottom:10px;}
+    footer {text-align:center; margin-top:30px; font-size:14px; color:#888;}
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Logo emblem sayap putih -->
+    <img src="logo-codexstore.png" alt="Logo CodeX Store">
+    <h1>CodeX Store<br>Tempat Topup Gamepass Termurah</h1>
+  </header>
+
+  <form id="topupForm">
+    <label>Username Roblox:</label>
+    <input type="text" id="username" required>
+    
+    <label>Link Gamepass:</label>
+    <input type="url" id="gamepass" required>
+    
+    <label>Pilih Paket Robux:</label>
+    <select id="robux" required>
+      <option value="100 Robux - Rp11.000">100 Robux - Rp11.000</option>
+      <option value="200 Robux - Rp22.000">200 Robux - Rp22.000</option>
+      <option value="300 Robux - Rp33.000">300 Robux - Rp33.000</option>
+      <option value="400 Robux - Rp44.000">400 Robux - Rp44.000</option>
+      <option value="500 Robux - Rp55.000">500 Robux - Rp55.000</option>
+      <option value="600 Robux - Rp66.000">600 Robux - Rp66.000</option>
+      <option value="700 Robux - Rp77.000">700 Robux - Rp77.000</option>
+      <option value="800 Robux - Rp88.000">800 Robux - Rp88.000</option>
+      <option value="900 Robux - Rp99.000">900 Robux - Rp99.000</option>
+      <option value="1000 Robux - Rp110.000">1000 Robux - Rp110.000</option>
+    </select>
+    
+    <button type="button" onclick="sendWhatsApp()">Kirim ke WhatsApp</button>
+  </form>
+
+  <div class="tutorial">
+    <h2>Cara Membuat Gamepass Roblox</h2>
+    <p><strong>Langkah 1:</strong> Buka halaman <em>My Creations</em> di roblox.com/develop?View=13, lalu klik tempat (place) Anda.</p>
+    <p><strong>Langkah 2:</strong> Di menu kiri, pilih <em>Associated Items</em> > <em>Passes</em> > <em>Create a Pass</em>. Unggah gambar, beri nama, dan deskripsi.</p>
+    <p><strong>Langkah 3:</strong> Klik Gamepass yang baru Anda buat, pilih <em>Sales</em>, lalu nyalakan <em>Item for Sale</em>. Masukkan harga Gamepass yang kami berikan (Roblox akan mengambil 30%).</p>
+    <p><strong>Langkah 4:</strong> Simpan perubahan dan Gamepass Anda sudah siap! Kami akan membelinya setelah pembayaran diverifikasi.</p>
+  </div>
+
+  <footer>© 2026 CodeX Store - Topup Robux & Gamepass Termurah</footer>
+
+  <script>
+    function sendWhatsApp() {
+      const username = document.getElementById('username').value;
+      const gamepass = document.getElementById('gamepass').value;
+      const robux = document.getElementById('robux').value;
+      
+      const phone = "6285362187740"; 
+      const message = `Halo Admin, saya ingin topup Robux Gamepass:\n\n👤 Username: ${username}\n🎮 Gamepass: ${gamepass}\n💎 Paket: ${robux}`;
+      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
+      
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
